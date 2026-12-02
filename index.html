@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARENA SHOOTER — Muhammad Alif Rasya Hermawan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="hud-top-left">
+      <div id="score">SCORE: 0</div>
+      <div id="healthbar-wrap">
+        <div id="healthbar"></div>
+        <span id="healthbar-label">100</span>
+      </div>
+    </div>
+    <div id="hud-top-center">
+      <div id="level-tag" class="hidden"></div>
+      <div id="wave">WAVE 1</div>
+    </div>
+    <div id="hud-top-right">
+      <div id="pilot-label">PILOT</div>
+      <div id="pilot-name">Muhammad Alif Rasya Hermawan</div>
+    </div>
+    <div id="buff-list"></div>
+  </div>
+
+  <div id="wave-banner" class="hidden"></div>
+
+  <!-- Main Menu -->
+  <div id="menu-screen" class="overlay">
+    <div class="panel">
+      <h1>ARENA SHOOTER</h1>
+      <p class="subtitle">Created by <strong>Muhammad Alif Rasya Hermawan</strong></p>
+      <div class="instructions">
+        <div><kbd>W A S D</kbd> gerak</div>
+        <div><kbd>Mouse</kbd> arahkan tembakan</div>
+        <div><kbd>Klik / Tahan</kbd> tembak</div>
+        <div><kbd>ESC</kbd> jeda</div>
+      </div>
+      <div id="highscore-display">High Score: <span id="highscore-value">0</span></div>
+      <button id="play-classic-btn">ARENA KLASIK</button>
+      <button id="play-story-btn" class="btn-secondary">MODE CERITA: GURUN</button>
+    </div>
+  </div>
+
+  <!-- Level Select -->
+  <div id="levelselect-screen" class="overlay hidden">
+    <div class="panel">
+      <h2>PILIH LEVEL</h2>
+      <p class="subtitle">Operasi Badai Pasir</p>
+      <div id="level-cards" class="level-cards"></div>
+      <div id="levelselect-hint" class="hint-text"></div>
+      <button id="levelselect-back-btn" class="btn-secondary">KEMBALI</button>
+    </div>
+  </div>
+
+  <!-- Story / Briefing -->
+  <div id="story-screen" class="overlay hidden">
+    <div class="panel panel-wide">
+      <h2 id="story-title">LEVEL 1</h2>
+      <div id="story-text" class="story-text"></div>
+      <div id="story-objective" class="objective"></div>
+      <button id="story-start-btn">MULAI MISI</button>
+      <button id="story-back-btn" class="btn-secondary">KEMBALI</button>
+    </div>
+  </div>
+
+  <!-- Level Complete -->
+  <div id="levelcomplete-screen" class="overlay hidden">
+    <div class="panel panel-wide">
+      <h1 id="levelcomplete-title" class="complete-title">MISI SELESAI</h1>
+      <div id="levelcomplete-text" class="story-text"></div>
+      <div id="levelcomplete-score">SCORE: 0</div>
+      <button id="next-level-btn">LEVEL SELANJUTNYA</button>
+      <button id="levelselect-btn2" class="btn-secondary">PILIH LEVEL</button>
+      <button id="menu-btn-complete" class="btn-secondary">MENU UTAMA</button>
+    </div>
+  </div>
+
+  <!-- Pause Screen -->
+  <div id="pause-screen" class="overlay hidden">
+    <div class="panel">
+      <h2>JEDA</h2>
+      <button id="resume-btn">LANJUTKAN</button>
+      <button id="restart-btn-pause">ULANGI</button>
+      <button id="menu-btn-pause" class="btn-secondary">MENU UTAMA</button>
+    </div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="gameover-screen" class="overlay hidden">
+    <div class="panel">
+      <h1 class="gameover-title">GAME OVER</h1>
+      <p class="subtitle">Pilot: <strong>Muhammad Alif Rasya Hermawan</strong></p>
+      <div id="final-score">SCORE: 0</div>
+      <div id="final-wave">Bertahan sampai Wave 1</div>
+      <div id="new-highscore" class="hidden">REKOR BARU!</div>
+      <div id="highscore-display2">High Score: <span id="highscore-value2">0</span></div>
+      <button id="restart-btn">MAIN LAGI</button>
+      <button id="gameover-secondary-btn" class="btn-secondary">MENU UTAMA</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
